@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "JB Download Manager Integration",
+  "version": "1.0.0",
+  "description": "Send downloadable media and page URLs to JB Download Manager.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8765/*", "http://localhost:8765/*", "<all_urls>"],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{"matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle"}],
+  "action": {"default_title": "Send to JB Download Manager"}
+}
